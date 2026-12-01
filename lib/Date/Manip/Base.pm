@@ -187,6 +187,10 @@ sub _init_config {
 
       'use_posix_printf' => 0,
 
+      # The maximum string length to parse (or 0 for no limit)
+
+      'max_parse_length' => 256,
+
       # *** DEPRECATED 7.0 ***
 
       'tz'               => '',
@@ -1162,7 +1166,9 @@ sub _config_var_base {
             $var eq 'printable'        ||
             $var eq 'tomorrowfirst'    ||
             $var eq 'use_posix_printf' ||
-            $var eq 'maxrecurattempts') {
+            $var eq 'maxrecurattempts' ||
+            $var eq 'max_parse_length'
+           ) {
       # do nothing
 
    } elsif ($var eq 'jan1week1') {
