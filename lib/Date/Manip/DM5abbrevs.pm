@@ -32,7 +32,7 @@ use strict;
 use warnings;
 
 our($VERSION);
-$VERSION='7.01';
+$VERSION='7.02';
 
 END {
    my $tmp;

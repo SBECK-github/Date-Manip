@@ -19,7 +19,7 @@ use warnings;
 require 5.010000;
 
 our ($VERSION);
-$VERSION='7.01';
+$VERSION='7.02';
 END { undef $VERSION; }
 
 our ($Offset,%Offset);

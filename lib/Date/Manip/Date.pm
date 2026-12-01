@@ -28,7 +28,7 @@ use Date::Manip::Base;
 use Date::Manip::TZ;
 
 our $VERSION;
-$VERSION='7.01';
+$VERSION='7.02';
 END { undef $VERSION; }
 
 ########################################################################

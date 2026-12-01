@@ -11,7 +11,7 @@ use strict;
 use Exporter;
 
 our $VERSION;
-$VERSION='7.01';
+$VERSION='7.02';
 
 our (@ISA,@EXPORT);
 
