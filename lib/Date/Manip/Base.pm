@@ -689,6 +689,10 @@ sub weeks_in_year {
    my($self,$y)     = @_;
    my $firstday     = $self->_config('firstday');
    my $week1ofyear  = $self->_config('week1ofyear');
+   return $self->_weeks_in_year($firstday,$week1ofyear,$y);
+}
+sub _weeks_in_year {
+   my($self,$firstday,$week1ofyear,$y) = @_;
    return $$self{'cache'}{'wiy'}{$firstday}{$week1ofyear}{$y}
      if (exists $$self{'cache'}{'wiy'}{$firstday}{$week1ofyear}{$y});
 
@@ -746,7 +750,7 @@ sub _week_of_year {
 
    my($y0,$m0,$d0) = @{ $self->_week1_day1($y,$firstday,$week1ofyear) };
    if ($y0==$y  &&  $m==1  &&  $d<$d0) {
-      return($y-1,$self->weeks_in_year($y-1));
+      return($y-1,$self->_weeks_in_year($firstday,$week1ofyear,$y-1));
    }
 
    # Otherwise, we'll figure out how many days are between the two and
@@ -762,7 +766,7 @@ sub _week_of_year {
 
    # Make sure we're not into the first week of next year.
 
-   if ($w>$self->weeks_in_year($y)) {
+   if ($w>$self->_weeks_in_year($firstday,$week1ofyear,$y)) {
       return($y+1,1);
    }
    return($y,$w);
